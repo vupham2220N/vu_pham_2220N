@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rút Lì Xì Tết 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-dark: #4c0000;
+      --red-bg: #7a0000;
+      --gold: #f5c542;
+      --gold-light: #ffe694;
+      --gold-dark: #b8860b;
+      --cream: #fff6e5;
+      --text-light: #fff7e8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--text-light);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 195, 70, 0.16), transparent 35%),
+        radial-gradient(circle at 80% 15%, rgba(255, 110, 110, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 0%, #a50a1b 0%, var(--red-bg) 42%, var(--red-dark) 100%);
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px 40px;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .lantern {
+      position: fixed;
+      top: 0;
+      width: 58px;
+      z-index: 5;
+      transform-origin: top center;
+      animation: swing 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .lantern.left { left: 24px; }
+    .lantern.right { right: 24px; animation-delay: -1.9s; }
+    .lantern-string {
+      width: 2px;
+      height: 36px;
+      background: var(--gold);
+      margin: 0 auto;
+    }
+    .lantern-body {
+      width: 54px;
+      height: 44px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ff5a36, #d90429 68%, #8f0000 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 22px rgba(255, 190, 50, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 20px;
+      color: var(--gold-light);
+    }
+    .lantern-cap {
+      width: 26px;
+      height: 6px;
+      background: var(--gold);
+      margin: 0 auto;
+      border-radius: 3px;
+    }
+    .lantern-tassel {
+      width: 4px;
+      height: 28px;
+      background: linear-gradient(to bottom, var(--gold), #ffcf4d, #d90429);
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+    @keyframes swing {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .badge-year {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 197, 66, 0.45);
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      color: var(--gold-light);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), 0 0 24px rgba(245, 197, 66, 0.35);
+      line-height: 1.15;
+    }
+    .subtitle {
+      margin-top: 8px;
+      color: #ffe3c8;
+      font-size: 15px;
+      opacity: 0.92;
+    }
+
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .envelope {
+      position: relative;
+      aspect-ratio: 3 / 4.15;
+      perspective: 900px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease;
+    }
+    .envelope:hover:not(.opened) {
+      transform: translateY(-7px) scale(1.03);
+    }
+
+    .env-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #e01e37 0%, #b50d23 55%, #840615 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), inset 0 0 0 4px rgba(245, 197, 66, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: filter 0.3s ease;
+    }
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36%;
+      background: linear-gradient(180deg, #f02c43, #bd0d22);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 2px solid var(--gold);
+      transform-origin: top center;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+    }
+    .env-flap-gold-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 36%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      background: var(--gold);
+      transform-origin: top center;
+      transform: translateY(2px);
+      opacity: 0.45;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .env-slip {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 14%;
+      height: 54%;
+      background: linear-gradient(180deg, #fffdf4, #ffe8a6);
+      border: 1.5px solid var(--gold-dark);
+      border-radius: 10px;
+      color: #6b1100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      transform: translateY(115%);
+      opacity: 0;
+      transition: transform 0.65s cubic-bezier(0.18, 0.9, 0.32, 1.15), opacity 0.35s ease;
+      z-index: 2;
+    }
+    .env-slip-val {
+      font-weight: 800;
+      font-size: 14px;
+      color: #a60015;
+      word-break: break-word;
+    }
+    .env-slip-by {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #5c3a00;
+      font-weight: 600;
+    }
+    .env-seal {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe694, #e6ad25);
+      border: 3px solid #fff3c4;
+      color: #7c0814;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 5;
+      margin-top: 24px;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+    .env-number {
+      position: absolute;
+      bottom: 10px;
+      font-size: 12px;
+      color: var(--gold-light);
+      opacity: 0.85;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      z-index: 5;
+    }
+
+    .envelope.opened .env-flap,
+    .envelope.opened .env-flap-gold-line {
+      transform: rotateX(180deg);
+      z-index: 1;
+      opacity: 0.4;
+    }
+    .envelope.opened .env-seal {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    .envelope.opened .env-slip {
+      transform: translateY(-28%);
+      opacity: 1;
+      z-index: 6;
+    }
+    .envelope.opened .env-body {
+      filter: saturate(0.9);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    .btn {
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffe382, #f5b726);
+      color: #541000;
+    }
+    .btn-outline {
+      background: rgba(90, 8, 16, 0.72);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 197, 66, 0.45);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 0, 0, 0.74);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(170deg, #b80d22 0%, #7d0614 100%);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 35px rgba(245, 197, 66, 0.35);
+      animation: popUp 0.32s cubic-bezier(0.2, 1.15, 0.3, 1);
+    }
+    @keyframes popUp {
+      from { transform: scale(0.78) translateY(18px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-seal {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe799, #eab220);
+      color: #6e0812;
+      font-family: 'Dancing Script', cursive;
+      font-size: 30px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fff5cf;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    .modal-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+    .modal-player {
+      font-size: 14px;
+      color: #ffdfb0;
+      margin-bottom: 8px;
+    }
+    .modal-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--gold-light);
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+    .modal-main {
+      background: var(--cream);
+      color: #a80015;
+      border: 2px solid var(--gold-dark);
+      border-radius: 16px;
+      padding: 18px 14px;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .modal-wish {
+      color: #fff3d6;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .name-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      background: var(--cream);
+      color: #541000;
+      font-weight: 600;
+      outline: none;
+      margin: 10px 0 8px;
+      text-align: center;
+    }
+    .name-input:focus {
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.35);
+    }
+    .name-error {
+      min-height: 18px;
+      font-size: 13px;
+      color: #ffe08a;
+      margin-bottom: 12px;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }.edit-list {
+      max-height: 48vh;
+      overflow-y: auto;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 10px 0 12px;
+      padding-right: 4px;
+    }
+    .edit-row {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .edit-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .edit-row-grid {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .edit-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 197, 66, 0.5);
+      background: var(--cream);
+      color: #541000;
+      font-weight: 600;
+      outline: none;
+    }
+    .edit-del-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffe08a;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(35, 5, 8, 0.95);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      opacity: 0;
+      z-index: 80;
+      pointer-events: none;
+      text-align: center;
+      max-width: 92vw;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 780px) {
+      .envelope-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .lantern { width: 42px; }
+      .lantern.left { left: 8px; }
+      .lantern.right { right: 8px; }
+      .lantern-body {
+        width: 40px;
+        height: 32px;
+        font-size: 15px;
+      }
+      .env-seal {
+        width: 56px;
+        height: 56px;
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+
+  <div class="lantern left" aria-hidden="true">
+    <div class="lantern-string"></div>
+    <div class="lantern-cap"></div>
+    <div class="lantern-body">Phúc</div>
+    <div class="lantern-cap"></div>
+    <div class="lantern-tassel"></div>
+  </div>
+  <div class="lantern right" aria-hidden="true">
+    <div class="lantern-string"></div>
+    <div class="lantern-cap"></div>
+    <div class="lantern-body">Lộc</div>
+    <div class="lantern-cap"></div>
+    <div class="lantern-tassel"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="badge-year">Xuân Đinh Mùi • 2027</div>
+      <h1>Rút Lì Xì Tết 2027</h1>
+      <p class="subtitle">Chạm vào 1 bao lì xì duy nhất để nhận lộc đầu năm</p>
+    </header>
+    <main>
+      <section class="envelope-grid" id="envelopeGrid" aria-label="Bàn bao lì xì"></section>
+
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 24px;">
+        <button class="btn btn-outline" id="resetBtn" type="button">🔄 năm sau làm lại nha bé</button>
+        <button class="btn btn-outline" id="editMoneyBtn" type="button">⚙️ hack</button>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="nameModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-seal">Lộc</div>
+      <div class="modal-title">Nhập tên của bạn</div>
+      <div class="modal-player">Mỗi người chỉ được rút đúng 1 bao lì xì</div>
+      <input type="text" class="name-input" id="playerNameInput" maxlength="40" placeholder="Ví dụ: Minh Anh" autocomplete="name" />
+      <div class="name-error" id="nameError"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="nameCancelBtn" type="button">Hủy</button>
+        <button class="btn btn-gold" id="nameConfirmBtn" type="button">Mở bao ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="resultModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-seal" id="modalCalligraphy">Lộc</div>
+      <div class="modal-player" id="modalPlayer">Người mở: Khách</div>
+      <div class="modal-badge" id="modalBadge">Lộc đầu năm 2027</div>
+      <div class="modal-main" id="modalMain">100.000đ</div>
+      <p class="modal-wish" id="modalWish">Chúc năm mới an khang, thịnh vượng!</p>
+      <button class="btn btn-gold" id="modalCloseBtn" type="button" style="width: 100%;">Đóng</button>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 500px; padding: 22px 18px;">
+      <div class="modal-title">Chỉnh sửa số tiền / quà</div>
+      <div class="modal-player" style="margin-bottom: 4px;">Lưu trên máy này — bấm Lưu sẽ tự xáo lại ván mới</div>
+      <div class="edit-list" id="editList"></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
+        <button class="btn btn-outline" id="editAddBtn" type="button" style="padding: 9px 12px; font-size: 14px;">+ Thêm bao</button>
+        <button class="btn btn-outline" id="editDefaultBtn" type="button" style="padding: 9px 12px; font-size: 14px;">↺ Mặc định</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="editCancelBtn" type="button">Hủy</button>
+        <button class="btn btn-gold" id="editSaveBtn" type="button">Lưu &amp; xáo lại</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    /* ===== DÁN LINK /exec CỦA GOOGLE APPS SCRIPT VÀO GIỮA HAI DẤU NHÁY ĐƠN ===== */
+    const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyYb9V1igcj7ECG-guu_kcAOOi5GdiGtxkXRsv-irLkmMUtIno8x75QuMVYhrrsHsll/exec';
+
+    /* ===== CHỈNH MỆNH GIÁ, THỬ THÁCH & CÂU CHÚC ===== */
+    const CALLIGRAPHY = ['Lộc', 'Phát', 'Tài', 'An', 'Thịnh', 'Vượng', 'May', 'Xuân'];
+
+    const ENVELOPES_DATA = [
+      { type: 'money', value: 10000, wish: 'Khởi đầu nhẹ nhàng, cả năm may mắn!' },
+      { type: 'money', value: 20000, wish: 'Vạn sự hanh thông, niềm vui đong đầy!' },
+      { type: 'money', value: 20000, wish: 'Bình an mạnh khỏe, cười tươi cả năm!' },
+      { type: 'money', value: 50000, wish: 'Tiền vào như nước, học hành tấn tới!' },
+      { type: 'money', value: 50000, wish: 'Lộc xuân phơi phới, gặp nhiều quý nhân!' },
+      { type: 'money', value: 100000, wish: 'Đại cát đại lợi, mọi việc suôn sẻ!' },
+      { type: 'money', value: 200000, wish: 'Tài lộc dồi dào, bứt phá rực rỡ!' },
+      { type: 'money', value: 500000, wish: 'ĐỘC ĐẮC! Năm mới phát tài phát lộc!' }
+    ];
+
+    const STORAGE_KEY = 'rut_li_xi_auto_2027_v1';
+
+    let state = {
+      envelopes: [],
+      hasDrawn: false,
+      playerName: '',
+      busy: false
+    };
+
+    let pendingEnvelopeIdx = null;
+    let audioCtx = null;
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatMoney(num) {
+      return Number(num || 0).toLocaleString('vi-VN') + 'đ';
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildEnvelopes() {
+        const list = getActiveData().map((item, idx) => ({
+        id: 'env_' + idx,
+        type: item.type === 'challenge' ? 'challenge' : 'money',
+        value: item.type === 'money' ? Number(item.value || 0) : 0,
+        label: item.type === 'challenge' ? (item.label || 'Thử thách vui') : '',
+        wish: item.wish || 'Chúc mừng năm mới 2027 an khang thịnh vượng!',
+        calligraphy: '',
+        opened: false,
+        openedBy: ''
+      }));
+
+      shuffleArray(list);
+
+      const shuffledWords = shuffleArray([...CALLIGRAPHY]);
+      list.forEach((env, idx) => {
+        env.calligraphy = shuffledWords[idx % shuffledWords.length];
+      });
+
+      return list;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          envelopes: state.envelopes,
+          hasDrawn: state.hasDrawn,
+          playerName: state.playerName
+        }));
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          state.envelopes = buildEnvelopes();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.envelopes) && parsed.envelopes.length >= 2) {
+          state.envelopes = parsed.envelopes;
+          state.hasDrawn = Boolean(parsed.hasDrawn);
+          state.playerName = typeof parsed.playerName === 'string' ? parsed.playerName : '';
+        } else {
+          state.envelopes = buildEnvelopes();
+        }
+      } catch (e) {
+        state.envelopes = buildEnvelopes();
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function sendToSheet(payload) {
+      if (!SHEET_URL || SHEET_URL.includes('DAN_LINK_EXEC_VAO_DAY')) return;
+      fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+    }
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = 'triangle', delay = 0, volume = 0.12) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const start = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.02);
+    }
+
+    function playSound(kind) {
+      if (kind === 'click') {
+        playTone(540, 0.08, 'sine', 0, 0.08);
+      } else if (kind === 'open') {
+        [523.25, 659.25, 783.99].forEach((f, i) => playTone(f, 0.22, 'triangle', i * 0.08, 0.11));
+      } else if (kind === 'jackpot') {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, 0.34, 'triangle', i * 0.09, 0.14));
+      } else if (kind === 'challenge') {
+        [440, 554.37, 493.88, 659.25].forEach((f, i) => playTone(f, 0.2, 'sine', i * 0.09, 0.1));
+      }
+    }
+
+    const canvas = document.getElementById('fxCanvas');
+    const ctx2d = canvas.getContext('2d');
+    let petals = [];
+    let confetti = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initPetals() {
+      petals = [];
+      const count = Math.min(34, Math.max(16, Math.floor(window.innerWidth / 40)));
+      for (let i = 0; i < count; i++) {
+        petals.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          size: 5 + Math.random() * 6,
+          speedY: 0.45 + Math.random() * 0.75,
+          speedX: -0.35 + Math.random() * 0.7,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          color: Math.random() > 0.45 ? '#ffd54f' : '#ff99b8',
+          sway: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function spawnConfetti(isBig = false) {
+      const colors = ['#ffd43b', '#ff6b6b', '#fff3bf', '#ff92c2', '#4dabf7', '#69db7c'];
+      const total = isBig ? 120 : 65;
+      const originX = window.innerWidth / 2;
+      const originY = window.innerHeight * 0.42;
+      for (let i = 0; i < total; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * (isBig ? 11 : 8);
+        confetti.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (2 + Math.random() * 4),
+          w: 6 + Math.random() * 6,
+          h: 4 + Math.random() * 4,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          life: 1,
+          decay: 0.008 + Math.random() * 0.01
+        });
+      }
+    }
+
+    function animateFx() {
+      ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of petals) {
+        p.sway += 0.012;
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.sway) * 0.45;
+        p.angle += p.spin;
+        if (p.y > canvas.height + 16) { p.y = -12; p.x = Math.random() * canvas.width; }
+        if (p.x > canvas.width + 16) p.x = -12;
+        if (p.x < -16) p.x = canvas.width + 12;
+
+        ctx2d.save();
+        ctx2d.translate(p.x, p.y);
+        ctx2d.rotate(p.angle);
+        ctx2d.fillStyle = p.color;
+        ctx2d.globalAlpha = 0.85;
+        ctx2d.beginPath();
+        ctx2d.ellipse(0, 0, p.size, p.size * 0.62, 0, 0, Math.PI * 2);
+        ctx2d.fill();
+        ctx2d.restore();
+      }
+
+      for (let i = confetti.length - 1; i >= 0; i--) {
+        const c = confetti[i];
+        c.vy += 0.16;
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vx *= 0.99;
+        c.rot += c.vrot;
+        c.life -= c.decay;
+        if (c.life <= 0 || c.y > canvas.height + 40) {
+          confetti.splice(i, 1);
+          continue;
+        }
+        ctx2d.save();
+        ctx2d.translate(c.x, c.y);
+        ctx2d.rotate(c.rot);
+        ctx2d.globalAlpha = Math.max(0, c.life);
+        ctx2d.fillStyle = c.color;
+        ctx2d.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        ctx2d.restore();
+      }
+      requestAnimationFrame(animateFx);
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById('envelopeGrid');
+      grid.innerHTML = '';
+      state.envelopes.forEach((env, idx) => {
+        const card = document.createElement('div');
+        card.className = 'envelope' + (env.opened ? ' opened' : '');
+        card.dataset.index = idx;
+
+        const slipText = env.type === 'money' ? formatMoney(env.value) : (env.label || 'Thử thách');
+        const byText = env.openedBy ? `(${env.openedBy})` : '';
+
+        card.innerHTML = `
+          <div class="env-body">
+            <div class="env-flap-gold-line"></div>
+            <div class="env-flap"></div>
+            <div class="env-slip">
+              <div class="env-slip-val">${escapeHtml(slipText)}</div>
+              ${byText ? `<div class="env-slip-by">${escapeHtml(byText)}</div>` : ''}
+            </div>
+            <div class="env-seal">${escapeHtml(env.calligraphy)}</div>
+            <div class="env-number">Bao #${idx + 1}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => handleEnvelopeClick(idx));
+        grid.appendChild(card);
+      });
+    }
+
+    function showResultModal(env, playerName) {
+      document.getElementById('modalCalligraphy').textContent = env.calligraphy;
+      document.getElementById('modalPlayer').textContent = `Người mở: ${playerName || 'Khách'}`;
+      document.getElementById('modalBadge').textContent = env.type === 'money' ? '💰 LỘC ĐẦU NĂM 2027' : '🎉 THỬ THÁCH ĐẦU XUÂN';
+      document.getElementById('modalMain').textContent = env.type === 'money' ? formatMoney(env.value) : (env.label || 'Thử thách vui');
+      document.getElementById('modalWish').textContent = env.wish || 'Chúc năm mới vạn sự như ý!';
+      document.getElementById('resultModal').classList.add('open');
+    }
+
+    function openNameModal(idx) {
+      pendingEnvelopeIdx = idx;
+      const input = document.getElementById('playerNameInput');
+      const err = document.getElementById('nameError');
+      input.value = state.playerName || '';
+      err.textContent = '';
+      document.getElementById('nameModal').classList.add('open');
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeNameModal() {
+      pendingEnvelopeIdx = null;
+      document.getElementById('nameModal').classList.remove('open');
+    }
+
+    function handleEnvelopeClick(idx) {
+      if (state.busy) return;
+      const env = state.envelopes[idx];
+      if (!env) return;
+
+      if (env.opened) {
+        playSound('click');
+        showResultModal(env, env.openedBy);
+        return;
+      }
+
+      if (state.hasDrawn) {
+        showToast('tham lam vừa thôi cục cưng!');
+        return;
+      }
+
+      playSound('click');
+      openNameModal(idx);
+    }
+
+    function confirmOpenEnvelope(idx, playerName) {
+      const env = state.envelopes[idx];
+      if (!env || env.opened || state.hasDrawn) return;
+
+      state.busy = true;
+      state.hasDrawn = true;
+      state.playerName = playerName;
+      env.opened = true;
+      env.openedBy = playerName;
+      saveState();
+
+      const resultText = env.type === 'money' ? formatMoney(env.value) : (env.label || 'Thử thách');
+
+      sendToSheet({
+        player: playerName,
+        envelope: `Bao #${idx + 1} (${env.calligraphy})`,
+        result: resultText,
+        wish: env.wish
+      });
+
+      const moneyVals = state.envelopes.filter(e => e.type === 'money').map(e => Number(e.value || 0));
+      const maxMoney = moneyVals.length ? Math.max(...moneyVals) : 0;
+      const isBig = env.type === 'money' && maxMoney > 0 && Number(env.value) === maxMoney;
+
+      const cardEl = document.querySelector(`.envelope[data-index="${idx}"]`);
+      if (cardEl) {
+        const slipEl = cardEl.querySelector('.env-slip');
+        if (slipEl && !slipEl.querySelector('.env-slip-by')) {
+          const byDiv = document.createElement('div');
+          byDiv.className = 'env-slip-by';
+          byDiv.textContent = `(${playerName})`;
+          slipEl.appendChild(byDiv);
+        }
+        cardEl.classList.add('opened');
+      }
+
+      playSound(isBig ? 'jackpot' : env.type === 'challenge' ? 'challenge' : 'open');
+
+      setTimeout(() => {
+        spawnConfetti(isBig);
+        showResultModal(env, playerName);
+        state.busy = false;
+      }, 450);
+    }
+
+    function submitName() {
+      const name = document.getElementById('playerNameInput').value.trim();
+      if (!name) {
+        document.getElementById('nameError').textContent = 'Nhập tên của bạn trước khi mở bao nhé!';
+        return;
+      }
+      const targetIdx = pendingEnvelopeIdx;
+      closeNameModal();
+      if (targetIdx !== null) {
+        confirmOpenEnvelope(targetIdx, name);
+      }
+    }
+
+    document.getElementById('nameConfirmBtn').addEventListener('click', submitName);
+    document.getElementById('nameCancelBtn').addEventListener('click', closeNameModal);
+    document.getElementById('playerNameInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitName();
+    });
+    document.getElementById('nameModal').addEventListener('click', (e) => {
+      if (e.target.id === 'nameModal') closeNameModal();
+    });
+
+    document.getElementById('modalCloseBtn').addEventListener('click', () => {
+      document.getElementById('resultModal').classList.remove('open');
+    });
+    document.getElementById('resultModal').addEventListener('click', (e) => {
+      if (e.target.id === 'resultModal') {
+        document.getElementById('resultModal').classList.remove('open');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeNameModal();
+        document.getElementById('resultModal').classList.remove('open');
+      }
+    });
+    /* ===== MẬT KHẨU CHỦ BÀN (DÙNG CHUNG CHO CHƠI LẠI & CHỈNH TIỀN) ===== */
+    const ADMIN_PASS = 'i love you'; // đổi mật khẩu của bạn ở đây
+    const CUSTOM_DATA_KEY = 'rut_li_xi_custom_data_2027_v1';
+
+    function getActiveData() {
+      try {
+        const raw = localStorage.getItem(CUSTOM_DATA_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length >= 2) return parsed;
+        }
+      } catch (e) {}
+      return ENVELOPES_DATA;
+    }
+
+    function checkAdminPassword(actionText) {
+      const pass = prompt(`Nhập mật khẩu chủ bàn để ${actionText}:`);
+      if (pass === null) return false;
+      if (pass !== ADMIN_PASS) {
+        showToast('Sai mật khẩu rồi nhé!');
+        return false;
+      }
+      return true;
+    }
+
+    function applyNewRound(msg) {
+      localStorage.removeItem(STORAGE_KEY);
+      state.envelopes = buildEnvelopes();
+      state.hasDrawn = false;
+      state.playerName = '';
+      state.busy = false;
+      renderBoard();
+      showToast(msg || 'Đã xáo trộn ván mới!');
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+     
+      applyNewRound('Đã xáo trộn ván mới!');
+    });
+
+    const editModal = document.getElementById('editModal');
+    const editList = document.getElementById('editList');
+
+    function createEditRowHtml(item, idx) {
+      const isMoney = item.type !== 'challenge';
+      const val = isMoney ? (item.value ?? 0) : (item.label || '');
+      return `
+        <div class="edit-row">
+          <div class="edit-row-top">
+            <span class="edit-row-num">Bao #${idx + 1}</span>
+            <button type="button" class="edit-del-btn">× Xóa</button>
+          </div>
+          <div class="edit-row-grid">
+            <select class="edit-input edit-type">
+              <option value="money" ${isMoney ? 'selected' : ''}>Tiền</option>
+              <option value="challenge" ${!isMoney ? 'selected' : ''}>Quà</option>
+            </select>
+            <input type="text" class="edit-input edit-val"
+              inputmode="${isMoney ? 'numeric' : 'text'}"
+              value="${escapeHtml(val)}"
+              placeholder="${isMoney ? 'Số tiền (vd: 50000)' : 'Tên quà / thử thách'}" />
+          </div>
+          <input type="text" class="edit-input edit-wish"
+            value="${escapeHtml(item.wish || '')}"
+            placeholder="Lời chúc đi kèm" />
+        </div>
+      `;
+    }
+
+    function updateEditRowNumbers() {
+      editList.querySelectorAll('.edit-row-num').forEach((el, i) => {
+        el.textContent = `Bao #${i + 1}`;
+      });
+    }
+
+    function renderEditRows(items) {
+      editList.innerHTML = items.map((item, idx) => createEditRowHtml(item, idx)).join('');
+    }
+
+    function closeEditModal() {
+      editModal.classList.remove('open');
+    }
+
+    document.getElementById('editMoneyBtn').addEventListener('click', () => {
+      if (!checkAdminPassword('chỉnh sửa số tiền')) return;
+      renderEditRows(getActiveData());
+      editModal.classList.add('open');
+    });
+
+    editList.addEventListener('change', (e) => {
+      if (!e.target.classList.contains('edit-type')) return;
+      const valInput = e.target.closest('.edit-row').querySelector('.edit-val');
+      if (e.target.value === 'money') {
+        valInput.setAttribute('inputmode', 'numeric');
+        valInput.placeholder = 'Số tiền (vd: 50000)';
+      } else {
+        valInput.setAttribute('inputmode', 'text');
+        valInput.placeholder = 'Tên quà / thử thách';
+      }
+    });
+
+    editList.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('edit-del-btn')) return;
+      if (editList.querySelectorAll('.edit-row').length <= 2) {
+        showToast('Phải giữ ít nhất 2 bao lì xì!');
+        return;
+      }
+      e.target.closest('.edit-row').remove();
+      updateEditRowNumbers();
+    });
+
+    document.getElementById('editAddBtn').addEventListener('click', () => {
+      const idx = editList.querySelectorAll('.edit-row').length;
+      editList.insertAdjacentHTML('beforeend', createEditRowHtml(
+        { type: 'money', value: 20000, wish: 'Chúc năm mới an khang, phát tài!' },
+        idx
+      ));
+      editList.scrollTop = editList.scrollHeight;
+    });
+
+    document.getElementById('editDefaultBtn').addEventListener('click', () => {
+      renderEditRows(ENVELOPES_DATA);
+      showToast('Đã nạp lại mặc định — bấm Lưu để áp dụng!');
+    });
+
+    document.getElementById('editCancelBtn').addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', (e) => {
+      if (e.target.id === 'editModal') closeEditModal();
+    });
+
+    document.getElementById('editSaveBtn').addEventListener('click', () => {
+      const rows = editList.querySelectorAll('.edit-row');
+      if (rows.length < 2) {
+        showToast('Cần ít nhất 2 bao lì xì!');
+        return;
+      }
+      const newData = [];
+      for (const row of rows) {
+        const type = row.querySelector('.edit-type').value;
+        const rawVal = row.querySelector('.edit-val').value.trim();
+        const wish = row.querySelector('.edit-wish').value.trim() || 'Chúc mừng năm mới 2027 an khang thịnh vượng!';
+        if (type === 'money') {
+          const digits = rawVal.replace(/[^\d]/g, '');
+          if (digits === '') {
+            showToast('Có bao tiền bị bỏ trống hoặc sai số!');
+            return;
+          }
+          newData.push({ type: 'money', value: Number(digits), wish });
+        } else {
+          if (!rawVal) {
+            showToast('Có bao quà bị bỏ trống tên!');
+            return;
+          }
+          newData.push({ type: 'challenge', label: rawVal, wish });
+        }
+      }
+      try {
+        localStorage.setItem(CUSTOM_DATA_KEY, JSON.stringify(newData));
+      } catch (e) {}
+      closeEditModal();
+      applyNewRound('Đã lưu số tiền & xáo lại ván mới!');
+    });
+
+
+    
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initPetals();
+    });
+
+    resizeCanvas();
+    initPetals();
+    animateFx();
+    loadState();
+    renderBoard();
+  </script>
+</body>
+</html>
